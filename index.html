@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de Checklist Vacances</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>🧳 Générateur de Checklist Vacances</h1>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="generate">Générer</button>
+    <button class="tab-btn" data-tab="checklist">Ma checklist</button>
+    <button class="tab-btn" data-tab="saved">Mes listes</button>
+  </nav>
+</header>
+
+<main>
+  <!-- GENERATE TAB -->
+  <section id="tab-generate" class="tab-panel active">
+    <div class="card">
+      <h2>Modèles rapides</h2>
+      <p class="hint">Génère instantanément une checklist type.</p>
+      <div class="quick-templates">
+        <button class="quick-btn" data-type="plage">🏖️ Plage</button>
+        <button class="quick-btn" data-type="montagne">⛰️ Montagne</button>
+        <button class="quick-btn" data-type="ville">🏙️ Citytrip</button>
+        <button class="quick-btn" data-type="camping">⛺ Camping</button>
+        <button class="quick-btn" data-type="randonnee">🥾 Randonnée</button>
+        <button class="quick-btn" data-type="ski">🎿 Sports d'hiver</button>
+        <button class="quick-btn" data-type="business">💼 Voyage d'affaires</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Personnaliser ma checklist</h2>
+      <form id="generate-form">
+        <div class="field">
+          <label for="trip-name">Nom du voyage</label>
+          <input type="text" id="trip-name" placeholder="Ex: Vacances en Corse">
+        </div>
+
+        <div class="field">
+          <label for="trip-type">Type de séjour</label>
+          <select id="trip-type">
+            <option value="plage">Plage</option>
+            <option value="montagne">Montagne</option>
+            <option value="ville">Ville / Citytrip</option>
+            <option value="camping">Camping</option>
+            <option value="randonnee">Randonnée</option>
+            <option value="ski">Sports d'hiver</option>
+            <option value="business">Voyage d'affaires</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="trip-duration">Durée</label>
+          <select id="trip-duration">
+            <option value="courte">1 à 3 jours</option>
+            <option value="moyenne" selected>4 à 7 jours</option>
+            <option value="longue">8 à 14 jours</option>
+            <option value="tres-longue">15 jours ou plus</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="trip-season">Saison</label>
+          <select id="trip-season">
+            <option value="ete">Été</option>
+            <option value="hiver">Hiver</option>
+            <option value="mi-saison" selected>Mi-saison</option>
+          </select>
+        </div>
+
+        <fieldset class="field">
+          <legend>Activités prévues</legend>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" value="baignade"> Baignade</label>
+            <label><input type="checkbox" value="rando"> Randonnée / trek</label>
+            <label><input type="checkbox" value="sport"> Sport</label>
+            <label><input type="checkbox" value="photo"> Photo / vidéo</label>
+            <label><input type="checkbox" value="enfants"> Voyage avec enfants</label>
+            <label><input type="checkbox" value="animal"> Voyage avec animal</label>
+            <label><input type="checkbox" value="soiree"> Soirées / vie nocturne</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="primary-btn">Générer la checklist</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CHECKLIST TAB -->
+  <section id="tab-checklist" class="tab-panel">
+    <div id="checklist-empty" class="card empty-state">
+      <p>Aucune checklist active. Génère-en une depuis l'onglet « Générer », ou charge une liste enregistrée.</p>
+    </div>
+
+    <div id="checklist-view" class="checklist-view hidden">
+      <div class="card checklist-header">
+        <input type="text" id="checklist-title" class="checklist-title-input" placeholder="Nom de la liste">
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+          <span id="progress-label">0/0</span>
+        </div>
+        <div class="checklist-actions">
+          <button id="save-btn" class="secondary-btn">💾 Enregistrer</button>
+          <button id="share-btn" class="secondary-btn">🔗 Copier le lien de partage</button>
+          <button id="uncheck-all-btn" class="secondary-btn">↺ Tout décocher</button>
+          <button id="delete-btn" class="danger-btn">🗑️ Supprimer</button>
+        </div>
+      </div>
+
+      <div id="categories-container"></div>
+    </div>
+  </section>
+
+  <!-- SAVED TAB -->
+  <section id="tab-saved" class="tab-panel">
+    <div class="card">
+      <h2>Mes listes enregistrées</h2>
+      <div id="saved-list" class="saved-list">
+        <p class="hint" id="saved-empty">Aucune liste enregistrée pour le moment.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
